@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b1mfixwyxbei5"]
+
+[ext_resource type="Script" uid="uid://cgldxxudkn43f" path="res://scripts/main.gd" id="1_el3pq"]
+[ext_resource type="PackedScene" uid="uid://batcknyhapik8" path="res://scenes/player.tscn" id="2_2a0n6"]
+[ext_resource type="PackedScene" uid="uid://dokoonbc7shtl" path="res://scenes/target.tscn" id="2_xnep1"]
+[ext_resource type="PackedScene" uid="uid://bhcch2xonsfam" path="res://scenes/wall.tscn" id="4_fp4ia"]
+[ext_resource type="PackedScene" uid="uid://42r7geqnqhta" path="res://scenes/trail.tscn" id="5_6wfsp"]
+[ext_resource type="AudioStream" uid="uid://dy7p63e46lfm7" path="res://sounds/shooting-sound-fx-159024.mp3" id="6_6io8m"]
+[ext_resource type="AudioStream" uid="uid://bldrvk730lyrh" path="res://sounds/tap-notification-180637.mp3" id="7_1v0ve"]
+[ext_resource type="PackedScene" uid="uid://d12qrv8f4a30f" path="res://scenes/hud.tscn" id="8_4f51s"]
+[ext_resource type="AudioStream" uid="uid://bscv826uf6pcb" path="res://sounds/425728__moogy73__click01.wav" id="9_1gq8e"]
+[ext_resource type="AudioStream" uid="uid://cgj414rl5oso1" path="res://sounds/187969__stomachache__echoclap4.wav" id="10_iwb7f"]
+
+[node name="Main" type="Node" unique_id=11546720]
+script = ExtResource("1_el3pq")
+target_scene = ExtResource("2_xnep1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=236620165]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1240.0
+offset_top = -896.0
+offset_right = 1280.0
+offset_bottom = 704.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.0627451, 1)
+
+[node name="HUD" parent="." unique_id=1977345234 instance=ExtResource("8_4f51s")]
+
+[node name="Wall" parent="." unique_id=288601673 instance=ExtResource("4_fp4ia")]
+visible = false
+position = Vector2(544, 304)
+scale = Vector2(29.568, 21.895)
+collision_mask = 2
+
+[node name="trail" parent="." unique_id=416440870 instance=ExtResource("5_6wfsp")]
+z_index = 1
+width = 8.0
+
+[node name="player" parent="." unique_id=595197682 instance=ExtResource("2_2a0n6")]
+self_modulate = Color(2, 2, 2, 1)
+z_index = 2
+
+[node name="camera" type="Camera2D" parent="." unique_id=1189843157]
+position = Vector2(578, 326)
+
+[node name="NormalSound" type="AudioStreamPlayer" parent="." unique_id=1124709771]
+stream = ExtResource("6_6io8m")
+volume_db = -20.0
+
+[node name="CriticalSound" type="AudioStreamPlayer" parent="." unique_id=1172187088]
+stream = ExtResource("7_1v0ve")
+volume_db = -20.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=184587446]
+stream = ExtResource("9_1gq8e")
+
+[node name="StopSound" type="AudioStreamPlayer" parent="." unique_id=849341571]
+stream = ExtResource("10_iwb7f")
+
+[node name="StopWait" type="Timer" parent="." unique_id=713775244]
+wait_time = 0.7
+one_shot = true
+
+[node name="Stop" type="Timer" parent="." unique_id=1417476865]
+wait_time = 0.7
+one_shot = true
+
+[node name="StopCooldown" type="Timer" parent="." unique_id=1755685018]
+one_shot = true
+
+[connection signal="start_game" from="HUD" to="." method="start_game"]
+[connection signal="hit" from="player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="StopWait" to="." method="_on_stop_wait_timeout"]
+[connection signal="timeout" from="Stop" to="." method="_on_stop_timeout"]
+[connection signal="timeout" from="StopCooldown" to="." method="_on_stop_cooldown_timeout"]

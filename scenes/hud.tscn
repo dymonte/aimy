@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://d12qrv8f4a30f"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_ll5xc"]
+[ext_resource type="FontFile" uid="uid://dnfxjjdtfe3bi" path="res://fonts/Egypt.ttf" id="2_0e5t6"]
+[ext_resource type="Theme" uid="uid://der0u4h00q743" path="res://themes/hud.tres" id="2_dxgds"]
+[ext_resource type="Theme" uid="uid://dfsqwtqg6jfba" path="res://themes/playButton.tres" id="3_cdewc"]
+[ext_resource type="Theme" uid="uid://dl3jt04avbcsu" path="res://themes/exitButton.tres" id="4_lktwb"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ll5xc")
+
+[node name="ScoreLabel" type="Label" parent="."]
+z_index = 2
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 31.0
+theme = ExtResource("2_dxgds")
+
+[node name="StartButton" type="Button" parent="."]
+z_index = -6
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = 84.0
+offset_bottom = 156.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_cdewc")
+text = "PLAY"
+
+[node name="Message" type="Label" parent="."]
+modulate = Color(1.5, 1.5, 1.5, 1)
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 163.0
+offset_bottom = 153.0
+theme_override_fonts/font = ExtResource("2_0e5t6")
+theme_override_font_sizes/font_size = 60
+uppercase = true
+
+[node name="QuitButton" type="Button" parent="."]
+z_index = -6
+offset_left = 904.0
+offset_top = 496.0
+offset_right = 1152.0
+offset_bottom = 568.0
+theme = ExtResource("4_lktwb")
+text = "EXIT"
+
+[node name="HPLabel" type="Label" parent="."]
+offset_left = 1096.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 31.0
+theme = ExtResource("2_dxgds")
+horizontal_alignment = 2
+
+[node name="StopMessage" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -271.0
+offset_right = 0.5
+offset_bottom = -255.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_0e5t6")
+uppercase = true
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

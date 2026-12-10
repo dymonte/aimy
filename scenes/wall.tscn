@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhcch2xonsfam"]
+
+[ext_resource type="Script" path="res://scripts/wall.gd" id="1_1ukxp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxlvq"]
+size = Vector2(384, 10)
+
+[node name="Wall" type="RigidBody2D"]
+position = Vector2(35, 33)
+gravity_scale = 0.0
+script = ExtResource("1_1ukxp")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -11.0
+offset_right = 353.0
+offset_bottom = -1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 0
+visibility_layer = 0
+position = Vector2(161, -6)
+shape = SubResource("RectangleShape2D_oxlvq")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
